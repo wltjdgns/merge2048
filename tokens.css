@@ -1,0 +1,142 @@
+/* 숫자 합치기 — 깊은 밤색 바탕, 타일은 서리빛 청록에서 보석 보라·자홍을 지나 금빛·산호로 데워지는 사다리 */
+
+:root {
+  --paper:       #0D1226;
+  --paper-warm:  #161D3B;
+  --paper-dark:  #090C1B;
+  --hairline:    #2D3768;
+
+  --ink:         #EEF1FF;
+  --ink-soft:    #C6CCEC;
+  --ink-mute:    #9AA3CF;
+
+  --accent:      #63E2CB;
+  --accent-ink:  #08201C;
+  --good:        #7BE8A9;
+  --danger:      #FF8A93;
+  --coin:        #F6C452;
+  --label-bg:    #EEF1FF;
+  --label-ink:   #0D1226;
+
+  /* 판 */
+  --board:       #1A2248;
+  --board-edge:  #29336A;
+  --cell:        #222B57;
+  --cell-shade:  #1A2148;
+  --veil:        #0D1226;
+  --shadow:      #03050E;
+  --shine:       #FFFFFF;
+  --deep:        #000000;
+
+  /* 타일 2 ~ 131072, 글자색은 바탕과 대비 4.5 이상 */
+  --tile-ink-dark:  #10142E;
+  --tile-ink-light: #FFFFFF;
+  --t2:      #E4EAFF;
+  --t4:      #C3EEF0;
+  --t8:      #84E3D3;
+  --t16:     #43C9C6;
+  --t32:     #2FA2DE;
+  --t64:     #2F6BE0;
+  --t128:    #5149E0;
+  --t256:    #7A3DD6;
+  --t512:    #A535C0;
+  --t1024:   #C82E8C;
+  --t2048:   #F7C548;
+  --t4096:   #F99A4B;
+  --t8192:   #F2705A;
+  --t16384:  #D2364A;
+  --t32768:  #A2264F;
+  --t65536:  #6C1E5E;
+  --t131072: #34164A;
+  --t131072-ink: #F7C548;
+
+  --font-display: "Pretendard Variable", "Pretendard", "IBM Plex Sans KR", sans-serif;
+  --font-body:    "Pretendard Variable", "Pretendard", "IBM Plex Sans KR", sans-serif;
+  --font-num:     "Pretendard Variable", "Pretendard", sans-serif;
+
+  /* 게임 허브 목록(hub.js) — 이 게임 색을 가리키는 --hub-* 변수, 새 색은 두지 않는다 */
+  --hub-backdrop:    color-mix(in srgb, var(--paper-dark) 75%, transparent);
+  --hub-surface:     var(--paper-warm);
+  --hub-surface-alt: var(--paper-dark);
+  --hub-text:        var(--ink);
+  --hub-text-mute:   var(--ink-mute);
+  --hub-line:        var(--hairline);
+  --hub-accent:      var(--accent);
+  --hub-accent-text: var(--accent-ink);
+  --hub-button-bg:   var(--paper);
+  --hub-button-text: var(--ink);
+  --hub-radius:      12px;
+  --hub-font:        var(--font-body);
+}
+
+/* 타일: 바깥 칸은 미끄러지고(transform), 안쪽 면은 튀거나 나타난다 */
+.mt-slot {
+  position: absolute; left: 0; top: 0;
+  transition: transform 110ms cubic-bezier(.25, .8, .35, 1);
+  will-change: transform;
+}
+.mt-face {
+  width: 100%; height: 100%; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--tk);
+  font-family: var(--font-num); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+  background:
+    radial-gradient(120% 80% at 30% 0%, color-mix(in srgb, var(--shine) 34%, transparent) 0%, transparent 55%),
+    linear-gradient(160deg, color-mix(in srgb, var(--tc) 84%, var(--shine)) 0%, var(--tc) 48%, color-mix(in srgb, var(--tc) 80%, var(--deep)) 100%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--shine) 45%, transparent),
+    inset 0 -3px 0 color-mix(in srgb, var(--tc) 70%, var(--deep)),
+    0 4px 10px color-mix(in srgb, var(--shadow) 55%, transparent);
+  user-select: none;
+}
+.mt-face.mt-hot {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--shine) 50%, transparent),
+    inset 0 -3px 0 color-mix(in srgb, var(--tc) 70%, var(--deep)),
+    0 0 18px 2px color-mix(in srgb, var(--tc) 55%, transparent),
+    0 4px 10px color-mix(in srgb, var(--shadow) 55%, transparent);
+}
+.mt-face.mt-new { animation: mt-appear 170ms 40ms cubic-bezier(.2, .9, .3, 1.2) both; }
+.mt-face.mt-pop { animation: mt-pop 220ms ease-out; }
+.mt-slot.mt-pop-slot { z-index: 2; }
+
+@keyframes mt-appear {
+  from { opacity: 0; transform: scale(.25); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes mt-pop {
+  0%   { transform: scale(1); filter: brightness(1.35); }
+  40%  { transform: scale(1.18); filter: brightness(1.25); box-shadow: 0 0 0 4px color-mix(in srgb, var(--tc) 45%, transparent), 0 0 26px 6px color-mix(in srgb, var(--tc) 60%, transparent); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+.mt-shake { animation: mt-shake 260ms ease-in-out; }
+@keyframes mt-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-3px); }
+}
+
+.mt-float { animation: mt-float 750ms ease-out forwards; }
+@keyframes mt-float {
+  from { opacity: 1; transform: translateY(-50%); }
+  to   { opacity: 0; transform: translateY(-160%); }
+}
+
+.mt-veil { animation: mt-fade 420ms 260ms ease-out both; }
+@keyframes mt-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.mt-banner { animation: mt-banner 2600ms ease-in-out both; }
+@keyframes mt-banner {
+  0%   { opacity: 0; transform: translate(-50%, -12px) scale(.96); }
+  12%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  82%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -6px) scale(.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-slot { transition: none; }
+  .mt-face.mt-new, .mt-face.mt-pop, .mt-shake, .mt-float, .mt-veil { animation: none; }
+  .mt-banner { animation: mt-fade 1ms both; }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>숫자 합치기 - 광고 없는 숫자 타일 퍼즐</title>
+    <meta name="description" content="광고 없이 즐기는 숫자 타일 합치기 퍼즐. 판을 밀어 같은 숫자를 합치고 2048을 넘어 더 큰 수를 만들어 보세요. 4×4, 5×5, 6×6 판.">
+    <link rel="canonical" href="https://jikeho.com/merge2048/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jikeho.com/merge2048/">
+    <meta property="og:title" content="숫자 합치기 - 광고 없는 숫자 타일 퍼즐">
+    <meta property="og:description" content="같은 숫자를 밀어 합치는 광고 없는 퍼즐.">
+    <meta name="theme-color" content="#0D1226">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="tokens.css?v=1">
+    <style>
+        html, body, #root { margin: 0; height: 100%; height: 100dvh; }
+        body { background: var(--paper); overscroll-behavior: none; }
+    </style>
+</head>
+<body>
+    <div style="display:none;">
+        <h1>숫자 합치기 - 광고 없는 무료 숫자 타일 퍼즐</h1>
+        <p>광고 없이 즐기는 숫자 타일 합치기 퍼즐입니다. 판을 밀면 모든 타일이 한쪽으로 미끄러지고, 같은 숫자끼리 부딪히면 하나로 합쳐집니다.</p>
+        <h2>하는 법</h2>
+        <ul>
+            <li><strong>밀기:</strong> 화면을 손가락으로 밀거나 방향키, W·A·S·D 를 누르면 모든 타일이 그쪽 끝까지 움직입니다.</li>
+            <li><strong>합치기:</strong> 같은 숫자 두 개가 부딪히면 둘을 더한 숫자 하나가 되고, 그 숫자만큼 점수가 오릅니다. 한 번 움직일 때 한 타일은 한 번만 합쳐집니다.</li>
+            <li><strong>새 타일:</strong> 움직일 때마다 빈칸에 2 또는 4가 하나 나옵니다. 더 움직일 수 없으면 끝납니다.</li>
+            <li><strong>판 크기:</strong> 4×4, 5×5, 6×6 중에서 고르고, 크기마다 최고 점수와 최고 타일이 따로 남습니다.</li>
+            <li><strong>이어 하기:</strong> 하던 판은 저장되어 새로고침해도 이어서 할 수 있습니다.</li>
+            <li><strong>코인:</strong> 판이 끝나면 점수에 따라 코인을 받고, 되돌리기와 작은 타일 지우기에 쓸 수 있습니다.</li>
+            <li><strong>광고 없음:</strong> 광고도, 시간 제한도 없습니다.</li>
+        </ul>
+    </div>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script src="core/board2048.js?v=1"></script>
+    <script src="core/progress.js?v=1"></script>
+    <script src="core/coin-rules.js?v=2"></script>
+    <script src="firebase.js?v=1"></script>
+    <script src="coins.js?v=1"></script>
+    <script src="hub.js?v=2"></script>
+    <script src="progress-store.js?v=1"></script>
+    <script type="text/babel" src="components/board-view.jsx?v=1"></script>
+    <script type="text/babel" src="components/screens-main.jsx?v=1"></script>
+    <script type="text/babel" src="components/screens-game.jsx?v=1"></script>
+    <script type="text/babel" src="components/screens-result.jsx?v=1"></script>
+    <script type="text/babel" src="app.jsx?v=1"></script>
+</body>
+</html>

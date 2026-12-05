@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jikeho.com/merge2048/sitemap.xml
