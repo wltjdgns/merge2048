@@ -85,7 +85,7 @@ function MS_Title() {
         {[2, 8, 32, 128, 512].map(v => <MiniTile key={v} value={v} size={38} />)}
       </div>
       <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 34, fontWeight: 800, letterSpacing: '-0.03em', color: 'var(--ink)', margin: 0 }}>숫자 합치기</h1>
-      <p style={{ ...MS_note, marginTop: -4 }}>광고 없이 한 판</p>
+      <p style={{ ...MS_note, marginTop: -4 }}>중간 광고 없이 한 판</p>
     </div>
   );
 }
@@ -237,6 +237,7 @@ function MainScreen({ user, offline = false, store, size, onSize, onStart, onRes
         )}
         {(!store.persistent || !Coins.persistent()) && !store.loading && !store.loadFailed && <p data-note="login" style={MS_note}>로그인하면 기록과 코인이 저장됩니다</p>}
       </div>
+      <AdSlot place="main" style={{ marginTop: 8 }} />
     </ScreenPage>
   );
 }
