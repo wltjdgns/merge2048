@@ -12,7 +12,9 @@
     <meta property="og:description" content="같은 숫자를 밀어 합치는 광고 없는 퍼즐.">
     <meta name="theme-color" content="#0D1226">
     <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="tokens.css?v=1">
+    <script>(function(){var t="dark";try{t=localStorage.getItem("theme")||"dark";}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+    <script>(function(){var m=document.querySelector('meta[name="theme-color"]');function f(){m.content=document.documentElement.getAttribute("data-theme")==="light"?"#EDF0FA":"#0D1226";}f();window.addEventListener("jikeho-theme",f);})();</script>
+    <link rel="stylesheet" href="tokens.css?v=2">
     <style>
         html, body, #root { margin: 0; height: 100%; height: 100dvh; }
         body { background: var(--paper); overscroll-behavior: none; }
@@ -45,7 +47,7 @@
     <script src="core/coin-rules.js?v=5"></script>
     <script src="firebase.js?v=1"></script>
     <script src="coins.js?v=1"></script>
-    <script src="hub.js?v=7" data-default-y="0.45"></script>
+    <script src="hub.js?v=8" data-default-y="0.45"></script>
     <script src="progress-store.js?v=1"></script>
     <script type="text/babel" src="components/board-view.jsx?v=1"></script>
     <script type="text/babel" src="components/screens-main.jsx?v=2"></script>

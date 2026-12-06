@@ -69,6 +69,35 @@
   --hub-font:        var(--font-body);
 }
 
+/* 밝은 모드 — 새벽 서리빛 바탕에 남빛 글자, 판은 옅은 청보라 돌판. 타일 사다리는 그대로 */
+[data-theme="light"] {
+  --paper:       #EDF0FA;
+  --paper-warm:  #F9FAFF;
+  --paper-dark:  #DDE2F4;
+  --hairline:    #BCC3E2;
+
+  --ink:         #121836;
+  --ink-soft:    #363E68;
+  --ink-mute:    #565F8C;
+
+  --accent:      #0B7A6B;
+  --accent-ink:  #FFFFFF;
+  --good:        #187A45;
+  --danger:      #C02637;
+  --coin:        #B07A00;
+  --label-bg:    #1A2248;
+  --label-ink:   #EEF1FF;
+
+  --board:       #B8C0E4;
+  --board-edge:  #CDD3EE;
+  --cell:        #A2ACD8;
+  --cell-shade:  #8893C6;
+  --veil:        #EDF0FA;
+  --shadow:      #2A3264;
+  --shine:       #FFFFFF;
+  --deep:        #0D1226;
+}
+
 /* 타일: 바깥 칸은 미끄러지고(transform), 안쪽 면은 튀거나 나타난다 */
 .mt-slot {
   position: absolute; left: 0; top: 0;
